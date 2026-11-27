@@ -1,5 +1,4 @@
 vim.o.number = true
--- vim.o.relativenumber = true
 vim.o.cursorline = true
 vim.o.wrap = false
 vim.o.scrolloff = 8
@@ -19,7 +18,6 @@ vim.o.tabstop = 4
 vim.o.softtabstop = 4
 vim.o.ignorecase = true
 vim.o.smartcase = true
-vim.o.exrc = true
 
 vim.g.mapleader = ' '
 
@@ -225,7 +223,8 @@ vim.keymap.set('n', '<leader>gcb', fzf.git_bcommits, { desc = 'Git commits (buff
 vim.keymap.set('n', '<leader>gs', fzf.git_stash, { desc = 'Git stash' })
 vim.keymap.set('n', '<leader>gw', fzf.git_worktrees, { desc = 'Git worktrees' })
 
-vim.keymap.set('n', '<leader>mh', fzf.helptags, { desc = 'Misc help tags' })
+vim.keymap.set('n', '<leader>mht', fzf.helptags, { desc = 'Misc help tags' })
+vim.keymap.set('n', '<leader>mhl', fzf.highlights, { desc = 'Misc highlight groups' })
 vim.keymap.set('n', '<leader>mk', fzf.keymaps, { desc = 'Misc keymaps' })
 vim.keymap.set('n', '<leader>ms', fzf.search_history, { desc = 'Misc search history' })
 vim.keymap.set('n', '<leader>mo', fzf.nvim_options, { desc = 'Misc nvim options' })
