@@ -26,6 +26,9 @@ vim.keymap.set('n', '<leader>n', '<cmd>noh<cr>')
 vim.keymap.set('n', '<leader>q', '<cmd>q<cr>')
 vim.keymap.set('n', '<leader>o', '<cmd>on<cr>')
 
+vim.o.makeprg = 'cmake --build build'
+vim.keymap.set('n', '<M-m>', '<cmd>make<cr>', { desc = 'CMake build' })
+
 vim.keymap.set('i', 'jk', '<esc>')
 vim.keymap.set('i', 'jK', '<esc>')
 vim.keymap.set('i', 'Jk', '<esc>')
