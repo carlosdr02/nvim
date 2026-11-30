@@ -26,11 +26,6 @@ vim.keymap.set('n', '<leader>n', '<cmd>noh<cr>')
 vim.keymap.set('n', '<leader>q', '<cmd>q<cr>')
 vim.keymap.set('n', '<leader>o', '<cmd>on<cr>')
 
-vim.keymap.set('n', '<C-h>', '<C-w>h', { desc = 'Window left' })
-vim.keymap.set('n', '<C-j>', '<C-w>j', { desc = 'Window down' })
-vim.keymap.set('n', '<C-k>', '<C-w>k', { desc = 'Window up' })
-vim.keymap.set('n', '<C-l>', '<C-w>l', { desc = 'Window right' })
-
 vim.keymap.set('i', 'jk', '<esc>')
 vim.keymap.set('i', 'jK', '<esc>')
 vim.keymap.set('i', 'Jk', '<esc>')
@@ -75,11 +70,34 @@ vim.pack.add({
     'https://github.com/nvim-lua/plenary.nvim',
     { src = 'https://github.com/ThePrimeagen/harpoon', version = 'harpoon2' },
     'https://github.com/nvim-tree/nvim-web-devicons',
+    'https://github.com/aserowy/tmux.nvim',
 })
+
+-- Ctrl+h/j/k/l: move between nvim splits, falling through to tmux panes at the edge.
+-- Only navigation is used; the plugin's clipboard sync and resize/swap bindings are off.
+local tmux = require('tmux')
+tmux.setup({
+    copy_sync = { enable = false },
+    navigation = { cycle_navigation = false, enable_default_keybindings = false },
+    resize = { enable_default_keybindings = false },
+    swap = { enable_default_keybindings = false },
+})
+vim.keymap.set('n', '<C-h>', tmux.move_left, { desc = 'Window/pane left' })
+vim.keymap.set('n', '<C-j>', tmux.move_bottom, { desc = 'Window/pane down' })
+vim.keymap.set('n', '<C-k>', tmux.move_top, { desc = 'Window/pane up' })
+vim.keymap.set('n', '<C-l>', tmux.move_right, { desc = 'Window/pane right' })
 
 require('nvim-autopairs').setup()
 require('mini.move').setup()
-require('oil').setup()
+require('oil').setup({
+    keymaps = {
+        -- free <C-h>/<C-l> for tmux.nvim navigation
+        ['<C-h>'] = false,
+        ['<C-l>'] = false,
+        ['<C-x>'] = { 'actions.select', opts = { horizontal = true } },
+        ['<C-r>'] = 'actions.refresh',
+    },
+})
 require('lualine').setup({
     options = {
         section_separators = { left = '', right = '' },     -- straight edges between sections
