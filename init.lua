@@ -81,13 +81,13 @@ require('lualine').setup({
 })
 require('mason').setup()
 require('mason-lspconfig').setup({
-    ensure_installed = { 'clangd' },
+    ensure_installed = { 'clangd', 'vtsls', 'vue_ls', 'eslint', 'pyright' },
 })
 require('blink.cmp').setup({
     fuzzy = { implementation = 'rust' },
 })
 
-local ts_filetypes = { 'c', 'cpp', 'lua' }
+local ts_filetypes = { 'c', 'cpp', 'lua', 'javascript', 'typescript', 'vue', 'css', 'scss', 'python' }
 require('nvim-treesitter').install(ts_filetypes)
 vim.api.nvim_create_autocmd('FileType', {
     pattern = ts_filetypes,
@@ -118,6 +118,27 @@ vim.api.nvim_create_autocmd('ColorScheme', {
 
 vim.lsp.config('clangd', {
     cmd = { 'clangd', '--header-insertion=never' },
+})
+
+-- vtsls also serves TS inside .vue files via @vue/typescript-plugin; vue_ls forwards its requests to it
+vim.lsp.config('vtsls', {
+    filetypes = { 'javascript', 'javascriptreact', 'typescript', 'typescriptreact', 'vue' },
+    settings = {
+        vtsls = {
+            autoUseWorkspaceTsdk = true, -- use the project's node_modules/typescript
+            tsserver = {
+                globalPlugins = {
+                    {
+                        name = '@vue/typescript-plugin',
+                        location = vim.fn.stdpath('data')
+                            .. '/mason/packages/vue-language-server/node_modules/@vue/language-server',
+                        languages = { 'vue' },
+                        configNamespace = 'typescript',
+                    },
+                },
+            },
+        },
+    },
 })
 
 vim.api.nvim_create_autocmd('LspAttach', {
