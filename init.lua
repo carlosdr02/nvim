@@ -31,6 +31,16 @@ vim.keymap.set('n', '<C-j>', '<C-w>j', { desc = 'Window down' })
 vim.keymap.set('n', '<C-k>', '<C-w>k', { desc = 'Window up' })
 vim.keymap.set('n', '<C-l>', '<C-w>l', { desc = 'Window right' })
 
+vim.keymap.set('i', 'jk', '<esc>')
+vim.keymap.set('i', 'jK', '<esc>')
+vim.keymap.set('i', 'Jk', '<esc>')
+vim.keymap.set('i', 'JK', '<esc>')
+
+vim.keymap.set('i', 'kj', '<esc>')
+vim.keymap.set('i', 'kJ', '<esc>')
+vim.keymap.set('i', 'Kj', '<esc>')
+vim.keymap.set('i', 'KJ', '<esc>')
+
 -- Keep treesitter parsers in sync with the plugin after updates
 vim.api.nvim_create_autocmd('PackChanged', {
     callback = function(ev)
