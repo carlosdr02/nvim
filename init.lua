@@ -31,6 +31,9 @@ vim.keymap.set('n', '<C-j>', '<C-w>j', { desc = 'Window down' })
 vim.keymap.set('n', '<C-k>', '<C-w>k', { desc = 'Window up' })
 vim.keymap.set('n', '<C-l>', '<C-w>l', { desc = 'Window right' })
 
+vim.o.makeprg = 'cmake --build build'
+vim.keymap.set('n', '<M-m>', '<cmd>make<cr>', { desc = 'CMake build' })
+
 vim.keymap.set('i', 'jk', '<esc>')
 vim.keymap.set('i', 'jK', '<esc>')
 vim.keymap.set('i', 'Jk', '<esc>')
